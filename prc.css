@@ -1,0 +1,16 @@
+input{
+    background-color: aquamarine;
+    color: blue;
+    border: 1px solid dashed blueviolet;
+    border-radius: 30%;
+    padding: 5%;
+}
+input::placeholder{
+color: orangered;}
+input:focus{
+    color: brown;
+}
+input:focus::placeholder{
+    color: bisque;
+    background-color: blanchedalmond;
+}

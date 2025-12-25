@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Website - Tailwind</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-50">
+    
+    <!-- Navbar Section -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo/Brand Name -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-blue-600">Logo<span class="text-gray-800">Here</span></h1>
+                    </div>
+                    
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:block ml-10">
+                        <div class="flex space-x-8">
+                            <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Home</a>
+                            <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">About</a>
+                            <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Services</a>
+                            <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Portfolio</a>
+                            <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Call to Action Button & Mobile Menu Button -->
+                <div class="flex items-center">
+                    <button class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium transition">
+                        Get Started
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-button" class="md:hidden ml-4 text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">Home</a>
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">About</a>
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">Services</a>
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">Portfolio</a>
+                    <a href="#" class="block px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-md">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Content -->
+                <div class="order-2 lg:order-1">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        Build Your Dream 
+                        <span class="text-blue-600">Website</span> 
+                        With Us
+                    </h1>
+                    
+                    <p class="mt-6 text-lg text-gray-600">
+                        We create beautiful, responsive websites that help your business grow online. 
+                        Our solutions are fast, secure, and tailored to your needs.
+                    </p>
+                    
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium text-lg transition shadow-md hover:shadow-lg">
+                            Start Free Trial
+                        </button>
+                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-medium text-lg transition">
+                            <i class="fas fa-play-circle mr-2 text-blue-600"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <p class="text-gray-500 mb-4">Trusted by leading companies:</p>
+                        <div class="flex flex-wrap gap-8 items-center">
+                            <div class="text-gray-400 font-bold text-xl">TechCorp</div>
+                            <div class="text-gray-400 font-bold text-xl">InnovateCo</div>
+                            <div class="text-gray-400 font-bold text-xl">GlobalSoft</div>
+                            <div class="text-gray-400 font-bold text-xl">WebSolutions</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Image/Illustration -->
+                <div class="order-1 lg:order-2">
+                    <div class="bg-gradient-to-br from-blue-50 to-gray-100 rounded-2xl p-8 shadow-xl">
+                        <div class="relative">
+                            <div class="w-full h-64 sm:h-80 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl shadow-lg flex items-center justify-center">
+                                <i class="fas fa-laptop-code text-white text-6xl"></i>
+                            </div>
+                            
+                            <!-- Floating Elements -->
+                            <div class="absolute -top-4 -left-4 bg-white p-4 rounded-xl shadow-lg">
+                                <i class="fas fa-bolt text-yellow-500 text-2xl"></i>
+                            </div>
+                            <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+<div class="absolute -top-4 -left-4 p-4 bg-white rounded-2xl ">
+ <i class="fas fa-bolt text-green-500 text-2xl"></i>
+ </div>                            </div>
+                        </div>
+                        
+                        <div class="mt-8 grid grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <p class="text-2xl  font-bold text-blue-600">99%</p>
+                                <p class="text-gray-600 text-sm">Uptime</p>
+                            </div>
+                            <div class="text-center border-x border-gray-200">
+                                <p class="text-2xl font-bold text-blue-600">24/7</p>
+                                <p class="text-gray-600 text-sm">Support</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-blue-600">1K+</p>
+                                <p class="text-gray-600 text-sm">Clients</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple JavaScript for Mobile Menu Toggle -->
+    <script>
+        // Mobile menu toggle functionality
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const icon = this.querySelector('i');
+            
+            // Toggle mobile menu visibility
+            mobileMenu.classList.toggle('hidden');
+            
+            // Change menu icon
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+    </script>
+
+</body>
+</html>

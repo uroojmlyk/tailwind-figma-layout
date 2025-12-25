@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Twitter Card Example</title>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Main Tweet Card -->
+    <div class="bg-white rounded-xl shadow-lg max-w-md w-full p-5">
+        
+        <!-- Header Section: Profile + Info -->
+        <div class="flex items-start space-x-3">
+            <!-- Profile Picture -->
+            <div class="flex-shrink-0">
+                <div class="w-12 h-12 bg-blue-400 rounded-full flex items-center justify-center text-white font-bold">
+                    JD
+                </div>
+            </div>
+            
+            <!-- User Info + Tweet Meta -->
+            <div class="flex-1">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-gray-900">John Doe 🎨</h3>
+                        <p class="text-gray-500 text-sm">@johndoe · 2h ago</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tweet Content -->
+        <div class="mt-3">
+            <p class="text-gray-800">
+                Just learned Tailwind CSS! It's amazing how quickly you can build beautiful UIs without writing custom CSS. 
+                The utility-first approach is a game changer! 🚀
+            </p>
+        </div>
+        
+        <!-- Tweet Image (Optional) -->
+        <div class="mt-4 rounded-lg overflow-hidden bg-gray-200 h-48 flex items-center justify-center">
+            <span class="text-gray-500">📷 Image placeholder</span>
+        </div>
+        
+        <!-- Tweet Stats -->
+        <div class="mt-4 flex space-x-6 text-gray-500">
+            <button class="flex items-center space-x-2 hover:text-red-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+                <span>245</span>
+            </button>
+            
+            <button class="flex items-center space-x-2 hover:text-blue-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <span>48</span>
+            </button>
+            
+            <button class="flex items-center space-x-2 hover:text-green-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                </svg>
+                <span>12</span>
+            </button>
+            
+            <button class="flex items-center space-x-2 hover:text-blue-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span>Share</span>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

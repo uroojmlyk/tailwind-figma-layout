@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Social Learning Platform</title>
+</head>
+<body class="font-sans bg-gray-50">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-code text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800">DevConnect</span>
+            </div>
+
+            <!-- Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium flex items-center">
+                    <i class="fas fa-home mr-2"></i> Home
+                </a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium flex items-center">
+                    <i class="fas fa-users mr-2"></i> Network
+                </a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium flex items-center">
+                    <i class="fas fa-graduation-cap mr-2"></i> Courses
+                </a>
+                <a href="#" class="text-gray-600 hover:text-blue-600 font-medium flex items-center">
+                    <i class="fas fa-briefcase mr-2"></i> Jobs
+                </a>
+            </div>
+
+            <!-- Right Side -->
+            <div class="flex items-center space-x-4">
+                <!-- Notification Bell -->
+                <button class="relative p-2 hover:bg-gray-100 rounded-full">
+                    <i class="fas fa-bell text-gray-600"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                </button>
+                
+                <!-- Messages -->
+                <button class="relative p-2 hover:bg-gray-100 rounded-full">
+                    <i class="fas fa-envelope text-gray-600"></i>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-blue-500 rounded-full"></span>
+                </button>
+                
+                <!-- User Avatar -->
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"></div>
+                    <i class="fas fa-chevron-down text-gray-600"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <header class="bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4 py-12">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                
+                <!-- Left Content -->
+                <div class="lg:w-1/2 mb-10 lg:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        Connect, Learn & 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+                            Grow Together
+                        </span>
+                    </h1>
+                    
+                    <p class="text-gray-600 text-lg mb-8">
+                        Join the largest community of developers. Share projects, 
+                        get feedback, learn new skills, and connect with mentors.
+                    </p>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-blue-600">50K+</p>
+                            <p class="text-gray-600">Developers</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-purple-600">10K+</p>
+                            <p class="text-gray-600">Projects Shared</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-green-600">5K+</p>
+                            <p class="text-gray-600">Jobs Posted</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-pink-600">24/7</p>
+                            <p class="text-gray-600">Active Community</p>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:shadow-lg transition flex items-center justify-center">
+                            <i class="fas fa-user-plus mr-2"></i>
+                            Join Community
+                        </button>
+                        <button class="bg-white text-blue-600 border border-blue-600 px-8 py-3 rounded-lg hover:bg-blue-50 transition flex items-center justify-center">
+                            <i class="fas fa-play-circle mr-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right - Profile Card -->
+                <div class="lg:w-2/5">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <!-- Profile Header -->
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                                JD
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="font-bold text-lg">John Developer</h3>
+                                <p class="text-gray-600">Frontend Specialist</p>
+                                <div class="flex items-center mt-1">
+                                    <div class="flex text-yellow-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="ml-2 text-gray-600">4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center">
+                                <p class="text-xl font-bold">142</p>
+                                <p class="text-sm text-gray-600">Posts</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xl font-bold">3.2K</p>
+                                <p class="text-sm text-gray-600">Followers</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-xl font-bold">89</p>
+                                <p class="text-sm text-gray-600">Following</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Post -->
+                        <div class="mb-4">
+                            <textarea 
+                                placeholder="Share your latest project or achievement..." 
+                                class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                rows="3"></textarea>
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Share Update
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- LEFT SIDEBAR (30%) -->
+            <aside class="lg:w-1/4">
+                <!-- Profile Card -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                            YA
+                        </div>
+                        <h3 class="font-bold text-lg">You</h3>
+                        <p class="text-gray-600 text-sm">@yourusername</p>
+                        <p class="mt-2 text-gray-700">Web Developer • Learning Tailwind</p>
+                    </div>
+                    
+                    <div class="mt-6 space-y-4">
+                        <a href="#" class="flex items-center text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-user-circle mr-3"></i>
+                            Your Profile
+                        </a>
+                        <a href="#" class="flex items-center text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-newspaper mr-3"></i>
+                            Your Posts
+                        </a>
+                        <a href="#" class="flex items-center text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-save mr-3"></i>
+                            Saved Items
+                        </a>
+                        <a href="#" class="flex items-center text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-cog mr-3"></i>
+                            Settings
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Trending Topics -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="font-bold text-lg mb-4 flex items-center">
+                        <i class="fas fa-fire text-orange-500 mr-2"></i>
+                        Trending Topics
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                            <span class="font-medium">#TailwindCSS</span>
+                            <span class="text-sm text-gray-500">2.5K posts</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                            <span class="font-medium">#ReactJS</span>
+                            <span class="text-sm text-gray-500">1.8K posts</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                            <span class="font-medium">#JobHunting</span>
+                            <span class="text-sm text-gray-500">1.2K posts</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 hover:bg-gray-50 rounded-lg">
+                            <span class="font-medium">#Web3</span>
+                            <span class="text-sm text-gray-500">890 posts</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- MAIN FEED (50%) -->
+            <div class="lg:w-2/4">
+                <!-- Create Post -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                            YA
+                        </div>
+                        <input 
+                            type="text" 
+                            placeholder="What's on your mind?" 
+                            class="ml-4 flex-1 border border-gray-300 rounded-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex justify-between">
+                        <button class="flex items-center text-gray-600 hover:text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50">
+                            <i class="fas fa-image text-green-500 mr-2"></i>
+                            Photo/Video
+                        </button>
+                        <button class="flex items-center text-gray-600 hover:text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50">
+                            <i class="fas fa-file-code text-blue-500 mr-2"></i>
+                            Code Snippet
+                        </button>
+                        <button class="flex items-center text-gray-600 hover:text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50">
+                            <i class="fas fa-video text-purple-500 mr-2"></i>
+                            Live Video
+                        </button>
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                            Post
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Facebook Style Posts -->
+                <!-- Post 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+                    <!-- Post Header -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full"></div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold hover:text-blue-600 cursor-pointer">Sarah Frontend</h4>
+                                    <div class="flex items-center text-gray-500 text-sm">
+                                        <span>2 hours ago</span>
+                                        <span class="mx-2">•</span>
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Post Content -->
+                        <div class="mt-4">
+                            <p class="text-gray-800">
+                                Just built my portfolio using Tailwind CSS! 🎨 The utility-first approach 
+                                made styling so intuitive. Check out the live demo below! 
+                                #TailwindCSS #Portfolio #WebDev
+                            </p>
+                            
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                                    #TailwindCSS
+                                </span>
+                                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">
+                                    #WebDev
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Post Image -->
+                    <div class="h-64 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                        <div class="text-white text-center">
+                            <i class="fas fa-laptop-code text-5xl mb-4"></i>
+                            <p class="text-xl font-bold">Portfolio Website</p>
+                            <p>Built with Tailwind CSS</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post Stats -->
+                    <div class="px-6 py-4 border-t border-b">
+                        <div class="flex justify-between text-gray-600">
+                            <div class="flex items-center">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 bg-red-500 rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-yellow-500 rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-blue-500 rounded-full border-2 border-white"></div>
+                                </div>
+                                <span class="ml-2">248 likes</span>
+                            </div>
+                            <div>
+                                <span>42 comments • 8 shares</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-3 divide-x">
+                        <button class="py-3 text-gray-600 hover:bg-gray-50 flex items-center justify-center group">
+                            <i class="far fa-thumbs-up mr-2 group-hover:text-blue-600"></i>
+                            <span class="group-hover:text-blue-600">Like</span>
+                        </button>
+                        <button class="py-3 text-gray-600 hover:bg-gray-50 flex items-center justify-center group">
+                            <i class="far fa-comment mr-2 group-hover:text-green-600"></i>
+                            <span class="group-hover:text-green-600">Comment</span>
+                        </button>
+                        <button class="py-3 text-gray-600 hover:bg-gray-50 flex items-center justify-center group">
+                            <i class="far fa-share-square mr-2 group-hover:text-purple-600"></i>
+                            <span class="group-hover:text-purple-600">Share</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden mb-6">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full"></div>
+                            <div class="ml-4">
+                                <h4 class="font-bold">Mike Backend</h4>
+                                <p class="text-gray-500 text-sm">4 hours ago</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-gray-800">
+                            Looking for a Node.js developer for a remote position. 
+                            Must have experience with Express, MongoDB, and REST APIs. 
+                            DM for details! #JobAlert #NodeJS #RemoteWork
+                        </p>
+                        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                            <h5 class="font-bold text-blue-700">🚀 Job Opportunity</h5>
+                            <p class="text-sm text-blue-600 mt-1">Node.js Developer • Remote • $80k-$100k</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT SIDEBAR (20%) -->
+            <aside class="lg:w-1/4">
+                <!-- Who to Follow -->
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <h3 class="font-bold text-lg mb-4">Who to Follow</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full"></div>
+                                <div class="ml-3">
+                                    <p class="font-medium">Emma Designer</p>
+                                    <p class="text-sm text-gray-500">UI/UX Expert</p>
+                                </div>
+                            </div>
+                            <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+                                Follow
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full"></div>
+                                <div class="ml-3">
+                                    <p class="font-medium">Alex Fullstack</p>
+                                    <p class="text-sm text-gray-500">React + Node</p>
+                                </div>
+                            </div>
+                            <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+                                Follow
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Events -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="font-bold text-lg mb-4 flex items-center">
+                        <i class="fas fa-calendar-alt text-purple-600 mr-2"></i>
+                        Upcoming Events
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-purple-50 rounded-lg">
+                            <p class="font-bold text-purple-700">Tailwind Workshop</p>
+                            <p class="text-sm text-gray-600">Tomorrow • 2:00 PM</p>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <p class="font-bold text-blue-700">React Conference</p>
+                            <p class="text-sm text-gray-600">Friday • 10:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+        </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <span class="text-xl font-bold">DevConnect</span>
+                    </div>
+                    <p class="text-gray-400">Connecting developers worldwide</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 DevConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

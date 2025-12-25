@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusPro | Advanced Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <style>
+        /* CSS-only hover effects and animations */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #3b82f6;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* CSS-only accordion for FAQ */
+        .faq input[type="checkbox"] {
+            display: none;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq input[type="checkbox"]:checked + label + .faq-content {
+            max-height: 500px;
+        }
+        
+        .faq input[type="checkbox"]:checked + label .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        
+        /* Form validation using CSS */
+        .form-input:invalid {
+            border-color: #ef4444;
+        }
+        
+        .form-input:valid {
+            border-color: #10b981;
+        }
+        
+        .form-input:focus:invalid {
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+        
+        .form-input:focus:valid {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Loading spinner animation */
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gradient-to-br from-gray-50 to-blue-50">
+    
+    <!-- Navigation Bar -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo with gradient -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">NP</span>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        NexusPro
+                    </span>
+                </div>
+
+                <!-- Desktop Navigation with mega menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium px-3 py-2">Home</a>
+                    </div>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium px-3 py-2">Services</a>
+                        <!-- Dropdown -->
+                        <div class="absolute hidden group-hover:block bg-white shadow-2xl rounded-xl mt-2 p-6 w-96 z-10">
+                            <div class="grid grid-cols-2 gap-6">
+                                <a href="#" class="p-3 hover:bg-blue-50 rounded-lg transition">
+                                    <i class="fas fa-code text-blue-500 mb-2"></i>
+                                    <h4 class="font-semibold">Web Development</h4>
+                                    <p class="text-sm text-gray-600">Custom websites & applications</p>
+                                </a>
+                                <a href="#" class="p-3 hover:bg-blue-50 rounded-lg transition">
+                                    <i class="fas fa-mobile-alt text-purple-500 mb-2"></i>
+                                    <h4 class="font-semibold">Mobile Apps</h4>
+                                    <p class="text-sm text-gray-600">iOS & Android applications</p>
+                                </a>
+                                <a href="#" class="p-3 hover:bg-blue-50 rounded-lg transition">
+                                    <i class="fas fa-chart-line text-green-500 mb-2"></i>
+                                    <h4 class="font-semibold">Digital Marketing</h4>
+                                    <p class="text-sm text-gray-600">Grow your online presence</p>
+                                </a>
+                                <a href="#" class="p-3 hover:bg-blue-50 rounded-lg transition">
+                                    <i class="fas fa-cloud text-orange-500 mb-2"></i>
+                                    <h4 class="font-semibold">Cloud Solutions</h4>
+                                    <p class="text-sm text-gray-600">Scalable cloud infrastructure</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium px-3 py-2">Solutions</a>
+                    </div>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium px-3 py-2">Pricing</a>
+                    </div>
+                    <div class="relative group">
+                        <a href="#" class="nav-link text-gray-700 hover:text-blue-600 font-medium px-3 py-2">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#login-form" class="text-gray-700 hover:text-blue-600 font-medium px-4 py-2">Sign In</a>
+                    <a href="#contact-form" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-medium hover:shadow-xl transition-all duration-300 hover:scale-105">
+                        Get Started <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button (CSS-only toggle) -->
+                <div class="lg:hidden">
+                    <label for="menu-toggle" class="cursor-pointer">
+                        <i class="fas fa-bars text-2xl text-gray-700"></i>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Mobile Menu (CSS-only toggle) -->
+            <input type="checkbox" id="menu-toggle" class="hidden">
+            <div class="hidden lg:hidden mt-4 pb-6 border-t border-gray-100">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium py-2">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium py-2">Services</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium py-2">Solutions</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium py-2">Pricing</a>
+                    <a href="#contact-form" class="text-gray-700 hover:text-blue-600 font-medium py-2">Contact</a>
+                    <div class="pt-4 space-y-3">
+                        <a href="#login-form" class="block text-center border border-blue-600 text-blue-600 rounded-full py-3 font-medium">Sign In</a>
+                        <a href="#contact-form" class="block text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full py-3 font-medium">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Statistics -->
+    <section class="relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 py-20 lg:py-32">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Hero Content -->
+                <div>
+                    <div class="inline-flex items-center space-x-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full mb-6">
+                        <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                        <span class="text-sm font-medium">Trusted by 5000+ Companies</span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
+                        Transform Your 
+                        <span class="gradient-text">Digital</span>
+                        Presence
+                    </h1>
+                    
+                    <p class="mt-8 text-xl text-gray-600 leading-relaxed">
+                        We deliver cutting-edge digital solutions that drive growth, enhance engagement, 
+                        and transform businesses for the future. Experience innovation redefined.
+                    </p>
+                    
+                    <!-- CTA Buttons with icons -->
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <a href="#contact-form" class="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center hover:shadow-2xl transition-all duration-300">
+                            Start Free Trial
+                            <i class="fas fa-rocket ml-3 group-hover:translate-x-2 transition-transform"></i>
+                        </a>
+                        
+                        <a href="#" class="group border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center hover:border-blue-500 hover:text-blue-600 transition-all">
+                            <i class="fas fa-play-circle text-blue-500 mr-3"></i>
+                            Watch Demo
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="mt-16 grid grid-cols-3 gap-8">
+                        <div>
+                            <div class="text-4xl font-bold text-blue-600">99.9%</div>
+                            <div class="text-gray-600 mt-2">Uptime SLA</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-purple-600">24/7</div>
+                            <div class="text-gray-600 mt-2">Support</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-green-600">5K+</div>
+                            <div class="text-gray-600 mt-2">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual with floating elements -->
+                <div class="relative">
+                    <div class="relative bg-gradient-to-br from-white to-blue-50 rounded-3xl p-8 shadow-2xl">
+                        <!-- Main card -->
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-8 text-white">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-2xl font-bold">Premium Dashboard</h3>
+                                    <p class="text-blue-100 mt-2">Real-time Analytics</p>
+                                </div>
+                                <div class="bg-white/20 p-3 rounded-xl">
+                                    <i class="fas fa-chart-bar text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <div class="h-2 bg-white/30 rounded-full overflow-hidden">
+                                    <div class="h-full bg-white w-3/4"></div>
+                                </div>
+                                <div class="flex justify-between text-sm mt-2">
+                                    <span>Performance</span>
+                                    <span>75%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating elements -->
+                        <div class="absolute -top-6 -right-6 bg-white p-6 rounded-2xl shadow-2xl floating">
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-bolt text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-2xl floating" style="animation-delay: 1s">
+                            <div class="w-16 h-16 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-white text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background pattern -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-blue-50 to-transparent -z-10"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-purple-300 to-pink-300 rounded-full blur-3xl opacity-20 -z-10"></div>
+    </section>
+
+    <!-- Login Form Section -->
+    <section id="login-form" class="max-w-md mx-auto px-6 py-20">
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-user-lock text-white text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+                <p class="text-gray-600 mt-2">Sign in to your account</p>
+            </div>
+            
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                    <input type="email" required 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                           placeholder="you@example.com">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-gray-700 font-medium">Password</label>
+                        <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+                    </div>
+                    <input type="password" required minlength="8"
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                           placeholder="••••••••">
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" id="remember" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <label for="remember" class="ml-2 text-gray-700">Remember me</label>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-semibold hover:shadow-xl transition-all duration-300 flex items-center justify-center">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right ml-3"></i>
+                </button>
+                
+                <div class="text-center">
+                    <span class="text-gray-600">Don't have an account?</span>
+                    <a href="#contact-form" class="text-blue-600 font-medium ml-2 hover:text-blue-800">Sign up</a>
+                </div>
+                
+                <!-- Social Login -->
+                <div class="pt-6 border-t border-gray-200">
+                    <p class="text-center text-gray-600 mb-4">Or continue with</p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <a href="#" class="border border-gray-300 py-3 rounded-xl text-center hover:bg-gray-50 transition">
+                            <i class="fab fa-google text-red-500"></i>
+                        </a>
+                        <a href="#" class="border border-gray-300 py-3 rounded-xl text-center hover:bg-gray-50 transition">
+                            <i class="fab fa-github text-gray-800"></i>
+                        </a>
+                        <a href="#" class="border border-gray-300 py-3 rounded-xl text-center hover:bg-gray-50 transition">
+                            <i class="fab fa-linkedin text-blue-700"></i>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact-form" class="max-w-4xl mx-auto px-6 py-20">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl lg:text-5xl font-bold text-gray-900">Get In Touch</h2>
+            <p class="text-xl text-gray-600 mt-4 max-w-2xl mx-auto">
+                Ready to transform your business? Let's discuss how we can help you achieve your goals.
+            </p>
+        </div>
+        
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Contact Info Cards -->
+            <div class="space-y-6">
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-phone-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Call Us</h3>
+                    <p class="text-gray-600 mb-4">Available 24/7 for urgent inquiries</p>
+                    <a href="tel:+11234567890" class="text-blue-600 font-semibold text-lg">+1 (123) 456-7890</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-envelope text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Email Us</h3>
+                    <p class="text-gray-600 mb-4">We'll respond within 24 hours</p>
+                    <a href="mailto:info@nexuspro.com" class="text-purple-600 font-semibold text-lg">info@nexuspro.com</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-white rounded-2xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-map-marker-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Visit Us</h3>
+                    <p class="text-gray-600">123 Innovation Drive<br>Tech Valley, CA 94000</p>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8">
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">First Name</label>
+                            <input type="text" required 
+                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                                   placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-2">Last Name</label>
+                            <input type="text" required 
+                                   class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                                   placeholder="Doe">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                        <input type="email" required 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                               placeholder="you@company.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                        <input type="tel" 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                               placeholder="+1 (123) 456-7890">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Service Interested In</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition">
+                            <option>Select a service</option>
+                            <option>Web Development</option>
+                            <option>Mobile App Development</option>
+                            <option>Digital Marketing</option>
+                            <option>Cloud Solutions</option>
+                            <option>UI/UX Design</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2">Message</label>
+                        <textarea rows="4" 
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                                  placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <input type="checkbox" id="newsletter" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                        <label for="newsletter" class="ml-2 text-gray-700">Subscribe to our newsletter for updates</label>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 rounded-xl font-semibold text-lg hover:shadow-2xl transition-all duration-300 group">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane ml-3 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-3xl mx-auto px-6 py-20">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-900">Frequently Asked Questions</h2>
+            <p class="text-gray-600 mt-4">Find answers to common questions about our services</p>
+        </div>
+        
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="faq bg-white rounded-2xl shadow-lg overflow-hidden">
+                <input type="checkbox" id="faq1">
+                <label for="faq1" class="flex justify-between items-center p-6 cursor-pointer hover:bg-gray-50">
+                    <span class="text-xl font-semibold text-gray-900">What services do you offer?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </label>
+                <div class="faq-content">
+                    <div class="px-6 pb-6 text-gray-600">
+                        We offer a comprehensive suite of digital services including custom web development, 
+                        mobile application development, UI/UX design, digital marketing strategy, cloud solutions, 
+                        and ongoing maintenance and support services.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="faq bg-white rounded-2xl shadow-lg overflow-hidden">
+                <input type="checkbox" id="faq2">
+                <label for="faq2" class="flex justify-between items-center p-6 cursor-pointer hover:bg-gray-50">
+                    <span class="text-xl font-semibold text-gray-900">What is your typical project timeline?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </label>
+                <div class="faq-content">
+                    <div class="px-6 pb-6 text-gray-600">
+                        Project timelines vary based on scope and complexity. A standard website takes 4-6 weeks, 
+                        while complex applications can take 3-6 months. We provide detailed timelines during 
+                        the discovery phase and maintain regular progress updates throughout the project.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="faq bg-white rounded-2xl shadow-lg overflow-hidden">
+                <input type="checkbox" id="faq3">
+                <label for="faq3" class="flex justify-between items-center p-6 cursor-pointer hover:bg-gray-50">
+                    <span class="text-xl font-semibold text-gray-900">Do you provide ongoing support?</span>
+                    <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                </label>
+                <div class="faq-content">
+                    <div class="px-6 pb-6 text-gray-600">
+                        Yes, we offer various support packages including maintenance plans, security updates, 
+                        performance monitoring, and content updates. Our support team is available 24/7 for 
+                        critical issues and we offer regular maintenance schedules to keep your solutions 
+                        running optimally.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center">
+                            <span class="font-bold text-xl">NP</span>
+                        </div>
+                        <span class="text-2xl font-bold">NexusPro</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Transforming businesses through innovative digital solutions since 2015.
+                    </p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Portfolio</a></li>
+                        <li><a href="#contact-form" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Web Development</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mobile Apps</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">UI/UX Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Digital Marketing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Cloud Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6">Stay Updated</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" 
+                               class="bg-gray-800 text-white px-4 py-3 rounded-l-lg focus:outline-none flex-grow">
+                        <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3 rounded-r-lg hover:opacity-90 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 NexusPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

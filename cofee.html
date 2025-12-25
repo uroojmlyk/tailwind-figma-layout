@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urooj Cafe – 3D Experience</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+
+  <style>
+    body { margin: 0; overflow-x: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold tracking-wide">Urooj Cafe</h1>
+      <ul class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+        <li class="hover:text-orange-400 cursor-pointer">Home</li>
+        <li class="hover:text-orange-400 cursor-pointer">Menu</li>
+        <li class="hover:text-orange-400 cursor-pointer">About</li>
+        <li class="hover:text-orange-400 cursor-pointer">Contact</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center">
+    <div id="three-container" class="absolute inset-0"></div>
+
+    <div class="relative z-10 text-center max-w-3xl px-6">
+      <h2 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+        A 3D Coffee <span class="text-orange-400">Experience</span>
+      </h2>
+      <p class="text-gray-300 mb-10 text-lg">
+        Welcome to Urooj Cafe — where taste meets technology. Fresh brews, modern vibes, and immersive visuals.
+      </p>
+      <button class="px-8 py-3 rounded-full bg-orange-500 hover:bg-orange-600 transition shadow-lg">
+        Explore Menu
+      </button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-24 bg-gradient-to-b from-black to-gray-900">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h3 class="text-4xl font-bold mb-6">About Urooj Cafe</h3>
+        <p class="text-gray-400 leading-relaxed">
+          Urooj Cafe blends premium coffee culture with a futuristic digital presence. Our mission is to serve
+          quality, comfort, and creativity in every cup.
+        </p>
+      </div>
+      <div class="bg-gray-800 rounded-2xl p-10 shadow-xl">
+        <p class="text-orange-400 text-xl font-semibold mb-4">Why Choose Us?</p>
+        <ul class="space-y-3 text-gray-300">
+          <li>☕ Premium Coffee Beans</li>
+          <li>🎨 Modern Ambience</li>
+          <li>🚀 Tech-Inspired Experience</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-black text-center text-gray-500 text-sm">
+    © 2025 Urooj Cafe. Crafted with passion & technology.
+  </footer>
+
+  <!-- Three.js Script -->
+  <script>
+    const container = document.getElementById('three-container');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    container.appendChild(renderer.domElement);
+
+    // Geometry (Coffee Sphere)
+    const geometry = new THREE.SphereGeometry(2, 64, 64);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x8b4513,
+      roughness: 0.4,
+      metalness: 0.6
+    });
+    const coffee = new THREE.Mesh(geometry, material);
+    scene.add(coffee);
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const pointLight = new THREE.PointLight(0xffa500, 1.5);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+
+    camera.position.z = 6;
+
+    // Animation Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      coffee.rotation.y += 0.003;
+      coffee.rotation.x += 0.002;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Responsive
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+</body>
+</html>

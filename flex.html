@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 10px;
+        }
+        
+        .form-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px 35px;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .form-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            animation: borderAnimation 3s infinite linear;
+        }
+        
+        @keyframes borderAnimation {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 0%; }
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .form-header h1::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            animation: underlinePulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes underlinePulse {
+            0%, 100% { width: 60px; }
+            50% { width: 100px; }
+        }
+        
+        .form-header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+            background-color: #f9f9f9;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #6a11cb;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+        
+        .form-group input:focus + .icon, .form-group textarea:focus + .icon, .form-group select:focus + .icon {
+            color: #6a11cb;
+            transform: scale(1.2);
+        }
+        
+        .icon {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: #888;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .form-group.focused label {
+            color: #6a11cb;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        
+        .submit-btn:hover::before {
+            left: 0;
+        }
+        
+        .submit-btn:hover {
+            box-shadow: 0 8px 20px rgba(106, 17, 203, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn i {
+            margin-right: 10px;
+            transition: transform 0.5s ease;
+        }
+        
+        .submit-btn:hover i {
+            transform: rotate(360deg);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .form-footer a {
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .form-footer a:hover {
+            color: #6a11cb;
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            animation: shake 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 40px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .password-toggle:hover {
+            color: #6a11cb;
+        }
+        
+        @media (max-width: 480px) {
+            .form-card {
+                padding: 30px 20px;
+            }
+            
+            .form-header h1 {
+                font-size: 24px;
+            }
+            
+            .form-group input, .form-group textarea, .form-group select {
+                padding: 14px 14px 14px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Form submitted successfully!
+            </div>
+            
+            <div class="form-header">
+                <h1>Create Account</h1>
+                <p>Join our community with a free account</p>
+            </div>
+            
+            <form id="animatedForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <i class="fas fa-user icon"></i>
+                    <input type="text" id="fullName" placeholder="Enter your full name">
+                    <div class="error-message" id="nameError">Please enter your full name (min 3 characters)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <i class="fas fa-envelope icon"></i>
+                    <input type="email" id="email" placeholder="Enter your email address">
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="password" placeholder="Create a strong password">
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                    <div class="error-message" id="passwordError">Password must be at least 8 characters with letters and numbers</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <i class="fas fa-globe icon"></i>
+                    <select id="country">
+                        <option value="" disabled selected>Select your country</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="in">India</option>
+                        <option value="ca">Canada</option>
+                        <option value="au">Australia</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error-message" id="countryError">Please select your country</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">About You (Optional)</label>
+                    <i class="fas fa-edit icon"></i>
+                    <textarea id="bio" placeholder="Tell us a little about yourself..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-rocket"></i> Create Account
+                </button>
+            </form>
+            
+            <div class="form-footer">
+                <p>Already have an account? <a href="#">Sign In</a></p>
+                <p>By creating an account, you agree to our <a href="#">Terms & Privacy</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('animatedForm');
+            const inputs = document.querySelectorAll('input, textarea, select');
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Add focus and blur events to inputs for animation
+            inputs.forEach(input => {
+                const formGroup = input.parentElement;
+                const icon = formGroup.querySelector('.icon');
+                
+                input.addEventListener('focus', function() {
+                    formGroup.classList.add('focused');
+                    if (icon) icon.style.color = '#6a11cb';
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (!input.value) {
+                        formGroup.classList.remove('focused');
+                        if (icon) icon.style.color = '#888';
+                    }
+                });
+                
+                // Trigger blur on page load to reset states
+                input.dispatchEvent(new Event('blur'));
+            });
+            
+            // Password visibility toggle
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+            
+            // Form validation and submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let isValid = true;
+                
+                // Reset errors
+                document.querySelectorAll('.error-message').forEach(error => {
+                    error.style.display = 'none';
+                });
+                
+                // Validate name
+                const name = document.getElementById('fullName');
+                if (name.value.length < 3) {
+                    document.getElementById('nameError').style.display = 'block';
+                    shakeElement(name.parentElement);
+                    isValid = false;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value)) {
+                    document.getElementById('emailError').style.display = 'block';
+                    shakeElement(email.parentElement);
+                    isValid = false;
+                }
+                
+                // Validate password
+                const password = document.getElementById('password');
+                const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
+                if (!passwordRegex.test(password.value)) {
+                    document.getElementById('passwordError').style.display = 'block';
+                    shakeElement(password.parentElement);
+                    isValid = false;
+                }
+                
+                // Validate country
+                const country = document.getElementById('country');
+                if (!country.value) {
+                    document.getElementById('countryError').style.display = 'block';
+                    shakeElement(country.parentElement);
+                    isValid = false;
+                }
+                
+                // If form is valid, show success message
+                if (isValid) {
+                    successMessage.style.display = 'block';
+                    
+                    // Animate the form card
+                    const formCard = document.querySelector('.form-card');
+                    formCard.style.transform = 'scale(0.98)';
+                    
+                    // Reset form after 3 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        form.reset();
+                        formCard.style.transform = 'scale(1)';
+                        
+                        // Reset focus states
+                        inputs.forEach(input => {
+                            input.dispatchEvent(new Event('blur'));
+                        });
+                    }, 3000);
+                }
+            });
+            
+            // Function to create shake animation for invalid fields
+            function shakeElement(element) {
+                element.style.animation = 'shake 0.3s ease';
+                setTimeout(() => {
+                    element.style.animation = '';
+                }, 300);
+            }
+            
+            // Add some initial animations on load
+            setTimeout(() => {
+                const formCard = document.querySelector('.form-card');
+                formCard.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease, opacity 1s ease';
+                formCard.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

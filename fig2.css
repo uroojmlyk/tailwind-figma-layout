@@ -1,0 +1,36 @@
+body{
+    margin: auto;
+    padding: 0;
+}
+
+.container{
+    background-image: url(bg.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+   
+}
+.logo{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.nav-bar{
+list-style: none;
+gap: 20px;
+display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.nav-links{
+    display: flex;
+    justify-content: space-around; align-items: center; gap: 20px; list-style: none; 
+    font-size: 2rem; padding-right: 50%;
+}
+.btn{
+    padding: 3%;
+    border-radius: 30%;
+border: none;
+background-color: bisque;
+font-size: 1rem;
+}

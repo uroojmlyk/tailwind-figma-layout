@@ -1,0 +1,44 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><script src="https://cdn.tailwindcss.com"></script>
+  <title>Document</title>
+</head>
+<body class="min-h-screen flex justify-center items-center bg-gray-800">
+  <!-- container -->
+ <div class="max-w-md w-full p-8 bg-gray-200 rounded-lg">
+  <h2 class=" text-3xl font-bold text-gray-800 mb-4 text-center">Login Form</h2>
+  <!-- form start -->
+   <form class="space-y-5">
+    <!-- name -->
+    <div>
+    <label class="py-2 px-4 text-1xl font-bold text-gray-800 block mb-1 " for="name">Enter name</label>
+    <input class="mb-1 px-4 py-2 text-1xl font-bold text-gray-800 w-full focus:ring-2 focus:outline-none
+     focus:bg-gray-800 focus:text-orange-500 focus:font-bold focus:ring-2 focus:ring-orange-500
+     rounded-lg" type="name" placeholder ="Enter your name">
+    </div>
+
+  <!-- email -->
+    <div>
+    <label class="py-2 px-4 text-1xl font-bold text-gray-800 block mb-1 " for="email">Enter email</label>
+    <input class="mb-1 px-4 py-2 text-1xl font-bold text-gray-800 w-full focus:ring-2 focus:outline-none
+     focus:bg-gray-800 focus:text-orange-500 focus:ring-2 focus:ring-orange-500
+    focus:font-bold rounded-lg" type="email" placeholder ="you@gmail.com">
+    </div>
+
+    <!-- password -->
+    <div>
+    <label class="py-2 px-4 text-1xl font-bold text-gray-800 block mb-1 " for="password">Enter password</label>
+    <input class="mb-1 px-4 py-2 text-1xl font-bold text-gray-800 w-full focus:ring-2 focus:ring-orange-500
+    focus:outline-none focus:bg-gray-800 focus:text-orange-500 focus:font-bold rounded-lg" type="password" placeholder ="Enter your password">
+    </div>
+
+    <button class="w-full rounded-lg bg-blue-500 hover:bg-blue-600 font-semi-bold text-white mb-1 transition py-2 px-4" type="submit">Login</button>
+    </form>
+    <p class="text-1xl text-black text-center block ">Already have an account?
+    <span class="text-lg text-blue-700 hover:underline hover:text-black text-center cursor-pointer ">Login</span> 
+    </p>
+    </div> 
+  
+</body>
+</html>
